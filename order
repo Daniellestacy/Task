@@ -1,0 +1,173 @@
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+// A Task class to hold the data for a single to-do item.
+// This is like the Python dictionary {'description': '...', 'completed': ...}.
+class Task {
+    String description;
+    boolean isCompleted;
+
+    // Constructor to create a new Task object.
+    public Task(String description) {
+        this.description = description;
+        this.isCompleted = false; // New tasks always start as not completed.
+    }
+
+    // A method to get the description of the task.
+    public String getDescription() {
+        return description;
+    }
+
+    // A method to check if the task is completed.
+    public boolean isCompleted() {
+        return isCompleted;
+    }
+
+    // A method to mark the task as complete.
+    public void setCompleted(boolean completed) {
+        isCompleted = completed;
+    }
+
+    // This method controls how the task is displayed as a string.
+    @Override
+    public String toString() {
+        // Return [X] for completed tasks, [ ] for incomplete tasks.
+        return (isCompleted ? "[X]" : "[ ]") + " " + description;
+    }
+}
+
+// The main class that contains the program logic.
+public class ToDoList {
+
+    // The main entry point of the program.
+    public static void main(String[] args) {
+        // ArrayList is Java's version of a resizable list, like Python's list.
+        // It will hold all of our Task objects.
+        ArrayList<Task> tasks = new ArrayList<>();
+        
+        // Scanner is used to get user input from the console.
+        Scanner scanner = new Scanner(System.in);
+        
+        // The main program loop. It runs forever until the user quits.
+        while (true) {
+            System.out.println("\nWhat would you like to do? (Options: add, view, complete, delete, quit)");
+            System.out.print("> ");
+            
+            // Read the user's command and convert it to lowercase.
+            String command = scanner.nextLine().toLowerCase();
+
+            // Use a switch statement to decide which action to perform.
+            switch (command) {
+                case "add":
+                    addTask(tasks, scanner);
+                    break;
+                case "view":
+                    viewTasks(tasks);
+                    break;
+                case "complete":
+                    completeTask(tasks, scanner);
+                    break;
+                case "delete":
+                    deleteTask(tasks, scanner);
+                    break;
+                case "quit":
+                    System.out.println("Goodbye!");
+                    scanner.close(); // Close the scanner to free up resources.
+                    return; // Exit the program.
+                default:
+                    System.out.println("Invalid command. Please try again.");
+                    break;
+            }
+        }
+    }
+
+    /**
+     * Prompts the user for a task description and adds it to the list.
+     */
+    public static void addTask(ArrayList<Task> tasks, Scanner scanner) {
+        System.out.print("What task would you like to add? ");
+        String description = scanner.nextLine();
+        
+        // Create a new Task object and add it to our list.
+        tasks.add(new Task(description));
+        System.out.println("Success! Your task '" + description + "' has been added.");
+    }
+
+    /**
+     * Displays all current tasks to the user with their status.
+     */
+    public static void viewTasks(ArrayList<Task> tasks) {
+        System.out.println("\n--- Your To-Do List ---");
+        
+        // Check if the list of tasks is empty.
+        if (tasks.isEmpty()) {
+            System.out.println("Your to-do list is empty. Add a task to get started!");
+        } else {
+            // Loop through the list and print each task with its number.
+            for (int i = 0; i < tasks.size(); i++) {
+                // The 'i + 1' makes the list start from 1 for the user.
+                System.out.println((i + 1) + ". " + tasks.get(i).toString());
+            }
+        }
+        System.out.println("-----------------------");
+    }
+
+    /**
+     * Marks a specified task as complete.
+     */
+    public static void completeTask(ArrayList<Task> tasks, Scanner scanner) {
+        viewTasks(tasks); // Show tasks so the user knows which number to pick.
+        if (tasks.isEmpty()) return; // Don't ask for a number if there are no tasks.
+
+        System.out.print("Which task # would you like to complete? ");
+        
+        try {
+            int taskNum = scanner.nextInt();
+            scanner.nextLine(); // Consume the leftover newline character.
+
+            // Adjust the number to be a zero-based index.
+            int taskIndex = taskNum - 1;
+
+            // Validate that the index is within the bounds of our list.
+            if (taskIndex >= 0 && taskIndex < tasks.size()) {
+                Task task = tasks.get(taskIndex);
+                task.setCompleted(true);
+                System.out.println("Great! Task '" + task.getDescription() + "' marked as complete.");
+            } else {
+                System.out.println("Sorry, that's not a valid task number.");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            scanner.nextLine(); // Clear the bad input from the scanner.
+        }
+    }
+    
+    /**
+     * Removes a specified task from the list.
+     */
+    public static void deleteTask(ArrayList<Task> tasks, Scanner scanner) {
+        viewTasks(tasks);
+        if (tasks.isEmpty()) return;
+
+        System.out.print("Which task # would you like to delete? ");
+
+        try {
+            int taskNum = scanner.nextInt();
+            scanner.nextLine(); // Consume newline.
+
+            int taskIndex = taskNum - 1;
+
+            if (taskIndex >= 0 && taskIndex < tasks.size()) {
+                // Remove the task and get its description for the confirmation message.
+                Task removedTask = tasks.remove(taskIndex);
+                System.out.println("Success! Task '" + removedTask.getDescription() + "' has been deleted.");
+            } else {
+                System.out.println("Sorry, that's not a valid task number.");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            scanner.nextLine(); // Clear bad input.
+        }
+    }
+}
