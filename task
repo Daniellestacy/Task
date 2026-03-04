@@ -1,0 +1,60 @@
+# Data Structure
+| INITIALIZE an empty list named tasks
+| # Each task in the list will be a dictionary: {'description': 'some text', 'completed': False}
+|
+| # Main Program Loop
+| START a while loop that runs forever (while True)
+|
+| PRINT menu: "Options: add, view, complete, delete, quit"
+| GET user_choice from keyboard input
+|
+| # Add a task
+| IF user_choice is "add":
+| GET task_description from keyboard input
+| CREATE a new dictionary new_task with 'description' = task_description and 'completed' = False
+| APPEND new_task to the tasks list
+| PRINT confirmation message
+|
+| # View all tasks
+| ELSE IF user_choice is "view":
+| IF tasks list is empty:
+| PRINT "Your to-do list is empty."
+| ELSE:
+| FOR each task in tasks with its index:
+| IF task['completed'] is True:
+| SET status_marker to "[X]"
+| ELSE:
+| SET status_marker to "[ ]"
+| PRINT index + 1, status_marker, task['description']
+|
+| # Mark a task as complete
+| ELSE IF user_choice is "complete":
+| GET task_number_str from keyboard input
+| CONVERT task_number_str to an integer task_index = task_number - 1
+| IF task_index is valid (between 0 and length of tasks - 1):
+| SET tasks[task_index]['completed'] to True
+| PRINT confirmation message
+| ELSE:
+| PRINT "Invalid task number."
+|
+| # Delete a task
+| ELSE IF user_choice is "delete":
+| GET task_number_str from keyboard input
+| CONVERT task_number_str to an integer task_index = task_number - 1
+| IF task_index is valid:
+| REMOVE task at task_index from the tasks list
+| PRINT confirmation message
+| ELSE:
+| PRINT "Invalid task number."
+|
+| # Quit the program
+| ELSE IF user_choice is "quit":
+| PRINT "Goodbye!"
+| BREAK the while loop
+|
+| # Handle invalid commands
+| ELSE:
+| PRINT "Invalid command. Please try again."
+|
+| END while loop
+| ``` |
